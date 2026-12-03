@@ -15,9 +15,9 @@ import type { EvaluationPayload } from "./types";
  * this persists evaluated config payloads in localStorage, so they now survive
  * across sessions. XSS exposure is roughly unchanged — the payload was already
  * in JS memory — but cross-session persistence on a shared device is new. It is
- * accepted because frontend SDK keys receive only frontend-scoped payloads and
- * confidential config values are ciphertext at rest (AES-GCM), so nothing
- * secret lands here in the clear. Every access is wrapped in try/catch: the
+ * accepted because frontend SDK keys receive only frontend-scoped payloads, and
+ * api-delivery never sends a secret (a qf1 value in secrets/) to a frontend
+ * key, so no secret lands here. Every access is wrapped in try/catch: the
  * cache is a best-effort enhancement and must never throw into the load path
  * (localStorage is absent in SSR/Node, and throws in private-mode / sandboxed
  * iframes / when the quota is exceeded).
